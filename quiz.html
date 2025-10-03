@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fun Video Quiz for Kids</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background: url("/home/kartikeya/A_Niharika/tp/Project/images/1.png") no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        h2 {
+            color: #ff4081;
+            text-shadow: 2px 2px #fff;
+        }
+
+        iframe {
+            border: 5px solid #ffeb3b;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+
+        .question {
+            margin: 20px auto;
+            padding: 15px;
+            width: 60%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+
+        button {
+            background: #ff4081;
+            color: white;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #e91e63;
+        }
+
+        .badge {
+            display: none;
+            margin-top: 30px;
+            animation: pop 1s ease;
+        }
+
+        .badge img {
+            width: 150px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. YouTube Video -->
+    <h2>🎥 Watch & Learn!</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/8ggrPnxbvD4?si=sfid7rKNmDtQZYEZ" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <!-- 2. Multiple Questions -->
+    <h2>❓ Answer these fun questions</h2>
+    
+    <div class="question">
+        <p>1. Popular game in India</p>
+        <p>1. भारतातील लोकप्रिय खेळ</p>
+        <input type="radio" name="q1" value="Cricket"> Cricket <br>
+        <input type="radio" name="q1" value="Football"> Football <br>
+        <input type="radio" name="q1" value="Hockey"> Hockey <br>
+    </div>
+
+    <div class="question">
+        <p>2. Black and white ball is played in which game?</p>
+        <p>2.कोणत्या खेळात काळा आणि पांढरा चेंडू खेळला जातो?</p>
+        <input type="radio" name="q2" value="Cricket"> Cricket <br>
+        <input type="radio" name="q2" value="Football"> Football <br>
+        <input type="radio" name="q2" value="Hockey"> Hockey <br>
+    </div>
+
+    <div class="question">
+        <p>3. Among three of these which game is introduced by India?</p>
+        <p>यापैकी तीनपैकी कोणता खेळ भारताने सादर केला आहे?</p>
+        <p></p>
+        <input type="radio" name="q3" value="Cricket"> Cricket <br>
+        <input type="radio" name="q3" value="Football"> Football <br>
+        <input type="radio" name="q3" value="Chess"> Chess <br>
+    </div>
+
+    <button onclick="checkAnswers()">Submit ✅</button>
+
+    <!-- 3. Badge Display -->
+    <div class="badge" id="badge">
+        <h3 id="badge-text"><span style="position:absolute;left:-9999px;">Badge result will appear here</span></h3>
+        <img id="badge-img" src="/home/kartikeya/A_Niharika/tp/Project/images/badge.png" alt="Badge">
+    </div>
+
+    <!-- Sound -->
+    <audio id="correct-sound" src="/home/kartikeya/A_Niharika/tp/Project/audio/group_yay_cheer-101509.mp3" preload="auto"></audio>
+    <audio id="wrong-sound" src="/home/kartikeya/A_Niharika/tp/Project/audio/poppop.ai - oh no sound clip.mp3" preload="auto"></audio>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+
+            // Correct answers
+            let correct = {
+                q1: "Cricket",
+                q2: "Football",
+                q3: "Chess"
+            };
+
+            // Check answers
+            for (let q in correct) {
+                let options = document.getElementsByName(q);
+                for (let i = 0; i < options.length; i++) {
+                    if (options[i].checked && options[i].value === correct[q]) {
+                        score++;
+                    }
+                }
+            }
+
+            // Show badge based on score
+            let badge = document.getElementById("badge");
+            let badgeText = document.getElementById("badge-text");
+            let badgeImg = document.getElementById("badge-img");
+            let correctSound = document.getElementById("correct-sound");
+            let wrongSound = document.getElementById("wrong-sound");
+
+            if (score === 3) {
+                badgeText.innerText = "🏆 Gold Badge! Perfect Score!";
+                badgeImg.src = "/home/kartikeya/A_Niharika/tp/Project/images/badge.png";
+                correctSound.play();
+            } else if (score === 2) {
+                badgeText.innerText = "🥈 Silver Badge! Great Job!";
+                badgeImg.src = "/home/kartikeya/A_Niharika/tp/Project/images/silver.png";
+                correctSound.play();
+            } else if (score === 1) {
+                badgeText.innerText = "🥉 Bronze Badge! Keep Practicing!";
+                badgeImg.src = "/home/kartikeya/A_Niharika/tp/Project/images/bronze.png";
+                correctSound.play();
+            } else {
+                badgeText.innerText = "❌ No Badge. Try Again!";
+                badgeImg.src = "/home/kartikeya/A_Niharika/tp/Project/images/oops.png";
+                wrongSound.play();
+            }
+
+            badge.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
